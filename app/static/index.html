@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deep Agent Debt Lab</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Deep Agent Debt Lab</h1>
+    <button id="btn-history" class="ghost">Historial</button>
+  </header>
+
+  <main class="layout">
+    <!-- Columna izquierda: interacción (~65%) -->
+    <section class="left">
+      <div class="panel">
+        <label for="query">Consulta</label>
+        <textarea id="query" rows="3" placeholder="Ej.: Analizá la deuda del cliente 1001"></textarea>
+        <div class="row">
+          <label class="mode">
+            Memoria:
+            <select id="memory-mode">
+              <option value="selective">selectiva</option>
+              <option value="full">completa (experimental)</option>
+            </select>
+          </label>
+          <button id="btn-send">Enviar</button>
+        </div>
+        <div id="status-line" class="status-line"></div>
+      </div>
+
+      <div class="panel">
+        <h2>Respuesta</h2>
+        <div id="answer" class="answer muted">La respuesta del agente aparecerá acá.</div>
+        <div id="hitl" class="hitl"></div>
+      </div>
+    </section>
+
+    <!-- Columna derecha: panel técnico (~35%) -->
+    <aside class="right">
+      <div class="panel">
+        <h2>Ejecución</h2>
+        <div id="exec-meta" class="kv muted">—</div>
+      </div>
+      <details class="panel" open>
+        <summary>Métricas (tokens, cache, latencia, costo)</summary>
+        <div id="metrics" class="kv muted">—</div>
+      </details>
+      <details class="panel">
+        <summary>Memorias recuperadas</summary>
+        <div id="memories" class="list muted">—</div>
+      </details>
+      <details class="panel">
+        <summary>Skill, subagentes y tools</summary>
+        <div id="components" class="list muted">—</div>
+      </details>
+      <details class="panel">
+        <summary>Eventos</summary>
+        <div id="events" class="events muted">—</div>
+      </details>
+    </aside>
+  </main>
+
+  <dialog id="history-dialog">
+    <h3>Ejecuciones anteriores</h3>
+    <div id="history-list"></div>
+    <menu><button id="close-history">Cerrar</button></menu>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+/* Deep Agent Debt Lab — estética técnica, sobria, tema claro. */
+:root {
+  --bg: #f4f6f8;
+  --panel: #ffffff;
+  --primary: #14315c;     /* azul oscuro */
+  --ok: #1f7a45;          /* verde */
+  --warn: #b8860b;        /* amarillo/ámbar */
+  --error: #b3261e;       /* rojo */
+  --provisional: #6b7280; /* gris */
+  --border: #e2e6eb;
+  --text: #1c2430;
+  --muted: #8a93a0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 20px; background: var(--primary); color: #fff;
+}
+.topbar h1 { font-size: 18px; margin: 0; font-weight: 600; }
+.ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.5);
+  border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+
+.layout { display: flex; gap: 16px; padding: 16px; align-items: flex-start; }
+.left { flex: 0 0 64%; display: flex; flex-direction: column; gap: 16px; }
+.right { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+
+.panel {
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: 10px; padding: 16px;
+}
+.panel h2 { font-size: 14px; margin: 0 0 10px; color: var(--primary); }
+summary { font-size: 13px; font-weight: 600; color: var(--primary); cursor: pointer; }
+details.panel { padding: 12px 16px; }
+details[open] > summary { margin-bottom: 10px; }
+
+label { font-size: 13px; color: var(--muted); display: block; margin-bottom: 6px; }
+textarea, select {
+  width: 100%; border: 1px solid var(--border); border-radius: 8px;
+  padding: 10px; font: inherit; resize: vertical;
+}
+.row { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-top: 10px; }
+.mode { display: inline-flex; align-items: center; gap: 6px; margin: 0; }
+.mode select { width: auto; }
+button {
+  background: var(--primary); color: #fff; border: none; border-radius: 8px;
+  padding: 10px 18px; font: inherit; cursor: pointer;
+}
+button:disabled { opacity: .5; cursor: default; }
+
+.answer { white-space: pre-wrap; line-height: 1.5; }
+.muted { color: var(--muted); }
+.status-line { margin-top: 8px; font-size: 13px; min-height: 18px; }
+.status-line.ok { color: var(--ok); }
+.status-line.warn { color: var(--warn); }
+.status-line.error { color: var(--error); }
+
+.kv { font-size: 13px; line-height: 1.7; }
+.kv b { color: var(--text); }
+.list, .events { font-size: 12px; line-height: 1.6; }
+.events { max-height: 240px; overflow: auto; font-family: ui-monospace, monospace; }
+
+.badge { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 11px; color: #fff; }
+.badge.ok { background: var(--ok); }
+.badge.warn { background: var(--warn); }
+.badge.error { background: var(--error); }
+.badge.provisional { background: var(--provisional); }
+
+.hitl:empty { display: none; }
+.card { border: 1px solid var(--border); border-left: 4px solid var(--provisional);
+  border-radius: 8px; padding: 12px; margin-top: 12px; }
+.card.review { border-left-color: var(--warn); background: #fffdf5; }
+.card.memory { border-left-color: var(--primary); }
+.card h3 { margin: 0 0 8px; font-size: 13px; }
+.card .actions { display: flex; gap: 8px; margin-top: 10px; }
+.card .actions button { padding: 6px 12px; font-size: 12px; }
+.btn-reject { background: var(--error); }
+.btn-edit { background: var(--warn); }
+
+@media (max-width: 900px) {
+  .layout { flex-direction: column; }
+  .left, .right { flex: 1 1 100%; width: 100%; }
+}
